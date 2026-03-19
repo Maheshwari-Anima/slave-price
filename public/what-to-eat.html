@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What to Eat Today 🍽️</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #fffbe6;
+        color: #333;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+      }
+
+      header {
+        background: #ffe066;
+        padding: 1rem;
+        font-size: 2rem;
+        font-weight: bold;
+        color: #333;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .container {
+        padding: 1rem;
+        max-width: 600px;
+        margin: auto;
+      }
+
+      .add-section input {
+        padding: 0.5rem;
+        font-size: 1rem;
+        width: 70%;
+      }
+
+      .add-section button {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        margin-left: 0.5rem;
+        background-color: #ff922b;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      .dish-list {
+        margin-top: 1rem;
+        text-align: left;
+      }
+
+      .dish-item {
+        background: #fff3bf;
+        margin: 0.5rem 0;
+        padding: 0.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .dish-item input {
+        font-size: 1rem;
+        width: 70%;
+        border: none;
+        background: transparent;
+      }
+
+      .dish-item button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.2rem;
+      }
+
+      .random-section {
+        margin-top: 2rem;
+      }
+
+      .random-section button {
+        margin: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        background-color: #40c057;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      .selected-dish {
+        font-size: 1.5rem;
+        margin-top: 1rem;
+        color: #2b8a3e;
+      }
+
+      @media screen and (max-width: 600px) {
+        .add-section input {
+          width: 100%;
+          margin-bottom: 0.5rem;
+        }
+
+        .add-section button {
+          width: 100%;
+          margin-left: 0;
+        }
+
+        .dish-item input {
+          width: 60%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>What to Eat Today 🍕</header>
+
+    <div class="container">
+      <div class="random-section">
+        <div class="selected-dish" id="selectedDish"></div>
+        <br />
+        <br />
+        <button onclick="selectDish()">Kuch Bhi kha lenge</button>
+        <button onclick="selectProperDish()">Proper Sabji Roti</button>
+      </div>
+    </div>
+
+    <script>
+      let kuchBhiDishes = [
+        "Idli",
+        "Aape",
+        "Pulav",
+        "Bhagar",
+        "Khichdi",
+        "Masala Oats",
+        "Moong Daal cheela",
+        "Paneer cheela(Besan)",
+        "Suji cheela",
+        "Pyaz ki koki",
+        "Bread Pakoda",
+        "Loki ke gatte",
+        "Soya chunks bhurji/soya chunks manchurain ",
+        "Ragi cheela",
+        "Aloo tuk",
+        "Sprouts salad",
+        "Moonglet",
+      ];
+      let properDishes = [
+        "Aloo paratha",
+        "Paneer paratha",
+        "Daal baati",
+        "Daal roti",
+        "Aloo pyaaz sabji",
+        "Paneer bhurji",
+        "Aloo Shimla-mirch Sabji",
+        "Paneer sabji",
+        "Rajma chawal or Rajma Roti",
+        "Dahi pyaaz sabji",
+        "Chaane ki sabji and pudi",
+        "Aloo ki sabji and pudi",
+        "Daal makhni",
+        "Sev tamatar sabji",
+        "Vada sambhar",
+        "pav bhaji"
+      ];
+
+      sardiDishes=[
+        "Palak paneer",
+        "Palak aloo sabji",
+        "Palak paratha",
+        "Methi paratha",
+        "Ghaat",
+        "Khechda",
+        "Saja",
+        "Aloo matar",
+        "Gaajar maatar Sabji",
+      ]
+      let currentDish = null;
+      const selectedDishElement = document.getElementById("selectedDish");
+      function selectDish() {
+        let newDish;
+        do {
+          newDish =
+            kuchBhiDishes[Math.floor(Math.random() * kuchBhiDishes.length)];
+        } while (newDish === currentDish);
+        currentDish = newDish;
+        selectedDishElement.innerText = `🍽️ ${currentDish}`;
+      }
+      function selectProperDish() {
+        let newDish;
+        do {
+          newDish =
+            properDishes[Math.floor(Math.random() * properDishes.length)];
+        } while (newDish === currentDish);
+        currentDish = newDish;
+        selectedDishElement.innerText = `🍽️ ${currentDish}`;
+      }
+    </script>
+  </body>
+</html>
