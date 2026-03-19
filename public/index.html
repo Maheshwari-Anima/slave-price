@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Slave Price Calculator</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --input-bg: #394152;
+      --accent: #22c55e;
+      --text: #e2e8f0;
+      --gap: 1rem;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1rem;
+      margin: 0;
+    }
+    .panel {
+      background: var(--panel);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      padding: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: var(--gap);
+    }
+    .inputs {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 0.6rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    input[type="number"]:focus {
+      outline: 2px solid var(--accent);
+    }
+    .calculate-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .calculate-btn:hover {
+      background: #1fa34a;
+    }
+    .result {
+      padding: 0.8rem;
+      background: rgba(34,197,94,0.1);
+      border-radius: 6px;
+      text-align: center;
+      font-size: 1.1rem;
+      min-height: 2em;
+      margin-top: var(--gap);
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>Slave Price Calculator💸</h1>
+    <div class="inputs">
+      <label for="monthlySalary">Monthly Salary (INR):</label>
+      <input id="monthlySalary" type="number" placeholder="e.g. 10,000" />
+      <label for="productPrice">Product Price (INR):</label>
+      <input id="productPrice" type="number" placeholder="e.g. 400" />
+      <button class="calculate-btn">CALCULATE</button>
+      <div class="result"></div>
+    </div>
+  </div>
+
+ <script>
+    document.querySelector('.calculate-btn').onclick = () => {
+      const salary = parseFloat(document.getElementById('monthlySalary').value);
+      const price = parseFloat(document.getElementById('productPrice').value);
+      const result = document.querySelector('.result');
+
+     if (salary > 0 && price > 0) {
+        const hourlyRate = salary / (30 * 8);
+        const totalMinutes = Math.round((price / hourlyRate) * 60);
+
+        const minutesInHour = 60;
+        const hoursInDay = 8;
+        const daysInMonth = 30;
+        const monthsInYear = 12;
+
+        const minutesInDay = hoursInDay * minutesInHour;
+        const minutesInMonth = daysInMonth * minutesInDay;
+        const minutesInYear = monthsInYear * minutesInMonth;
+
+        let remaining = totalMinutes;
+        const years = Math.floor(remaining / minutesInYear); remaining %= minutesInYear;
+        const months = Math.floor(remaining / minutesInMonth); remaining %= minutesInMonth;
+        const days = Math.floor(remaining / minutesInDay); remaining %= minutesInDay;
+        const hours = Math.floor(remaining / minutesInHour); remaining %= minutesInHour;
+        const minutes = remaining;
+
+        const parts = [];
+        if (years) parts.push(`${years}Yrs`);
+        if (months) parts.push(`${months}Months`);
+        if (days) parts.push(`${days}Days`);
+        if (hours) parts.push(`${hours}Hrs`);
+        if (minutes) parts.push(`${minutes}Mins`);
+
+        result.innerText = parts.length > 0
+          ? `Do you want to spend:\n${parts.join(' ')} for it.`
+          : 'You already have enough to buy it!';
+      } else {
+        result.innerText = 'Please enter valid salary and price.';
+      }
+    };
+  </script>
+</body>
+</html>
